@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JavaScript Notes — Telugu-English | 3D Edition</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="particles" id="particles"></div>
+
+<!-- MOBILE HAM BUTTON -->
+<button class="ham-btn" id="hamBtn" onclick="toggleSidebar()" aria-label="Open menu">
+  <div class="ham-line"></div>
+  <div class="ham-line"></div>
+  <div class="ham-line"></div>
+</button>
+
+<!-- OVERLAY -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+  <!-- CLOSE BUTTON TOP RIGHT of sidebar -->
+  <button class="sidebar-close-btn" onclick="closeSidebar()" aria-label="Close menu">✕</button>
+  <div class="brand">
+    <div class="brand-logo">JS·NOTES</div>
+    <div class="brand-sub">Telugu · English Complete Guide</div>
+    <div class="brand-version">THE ULTRA EDITION</div>
+  </div>
+
+  <div class="search-wrap">
+    <span class="search-icon">⌕</span>
+    <input class="search-input" id="searchInput" type="text" placeholder="Search topics..." oninput="searchTopics(this.value)">
+  </div>
+
+  <div class="nav-scroll">
+    <div class="nav-unit">Unit 1 — Introduction</div>
+    <div class="nav-item active" data-topic="intro" onclick="showTopic('intro',this)"><div class="nav-dot"></div>Introduction to JS</div>
+    <div class="nav-item" data-topic="program" onclick="showTopic('program',this)"><div class="nav-dot"></div>Simple Program</div>
+    <div class="nav-item" data-topic="dialogs" onclick="showTopic('dialogs',this)"><div class="nav-dot"></div>Prompt & Alert Boxes</div>
+    <div class="nav-item" data-topic="memory" onclick="showTopic('memory',this)"><div class="nav-dot"></div>Memory Concepts</div>
+    <div class="nav-item" data-topic="operators" onclick="showTopic('operators',this)"><div class="nav-dot"></div>Operators</div>
+    <div class="nav-item" data-topic="decision" onclick="showTopic('decision',this)"><div class="nav-dot"></div>Decision Making</div>
+    <div class="nav-item" data-topic="ifelse" onclick="showTopic('ifelse',this)"><div class="nav-dot"></div>if...else Statement</div>
+    <div class="nav-item" data-topic="while" onclick="showTopic('while',this)"><div class="nav-dot"></div>while Loop</div>
+    <div class="nav-item" data-topic="counter" onclick="showTopic('counter',this)"><div class="nav-dot"></div>Counter-Controlled Repetition</div>
+    <div class="nav-item" data-topic="switch" onclick="showTopic('switch',this)"><div class="nav-dot"></div>switch Statement</div>
+    <div class="nav-item" data-topic="dowhile" onclick="showTopic('dowhile',this)"><div class="nav-dot"></div>do...while Statement</div>
+    <div class="nav-item" data-topic="breakcontinue" onclick="showTopic('breakcontinue',this)"><div class="nav-dot"></div>break & continue</div>
+
+    <div class="nav-unit">Unit 2 — Functions</div>
+    <div class="nav-item" data-topic="funcmodules" onclick="showTopic('funcmodules',this)"><div class="nav-dot"></div>Program Modules</div>
+    <div class="nav-item" data-topic="userfunc" onclick="showTopic('userfunc',this)"><div class="nav-dot"></div>Programmer-Defined Functions</div>
+    <div class="nav-item" data-topic="funcdef" onclick="showTopic('funcdef',this)"><div class="nav-dot"></div>Function Definition</div>
+    <div class="nav-item" data-topic="scope" onclick="showTopic('scope',this)"><div class="nav-dot"></div>Scope Rules</div>
+    <div class="nav-item" data-topic="globalfunc" onclick="showTopic('globalfunc',this)"><div class="nav-dot"></div>Global Functions</div>
+    <div class="nav-item" data-topic="recursion" onclick="showTopic('recursion',this)"><div class="nav-dot"></div>Recursion</div>
+
+    <div class="nav-unit">Unit 3 — Arrays</div>
+    <div class="nav-item" data-topic="arrayintro" onclick="showTopic('arrayintro',this)"><div class="nav-dot"></div>Introduction to Arrays</div>
+    <div class="nav-item" data-topic="arraydecl" onclick="showTopic('arraydecl',this)"><div class="nav-dot"></div>Declaring & Allocating</div>
+    <div class="nav-item" data-topic="refparams" onclick="showTopic('refparams',this)"><div class="nav-dot"></div>References & Parameters</div>
+    <div class="nav-item" data-topic="arrayfunc" onclick="showTopic('arrayfunc',this)"><div class="nav-dot"></div>Arrays to Functions</div>
+    <div class="nav-item" data-topic="multidim" onclick="showTopic('multidim',this)"><div class="nav-dot"></div>Multidimensional Arrays</div>
+
+    <div class="nav-unit">Unit 4 — Events</div>
+    <div class="nav-item" data-topic="eventreg" onclick="showTopic('eventreg',this)"><div class="nav-dot"></div>Event Registration</div>
+    <div class="nav-item" data-topic="eventhandlers" onclick="showTopic('eventhandlers',this)"><div class="nav-dot"></div>Event Handlers</div>
+    <div class="nav-item" data-topic="eventbubbling" onclick="showTopic('eventbubbling',this)"><div class="nav-dot"></div>Event Bubbling</div>
+
+    <div class="nav-unit">Unit 5 — JS Objects</div>
+    <div class="nav-item" data-topic="objintro" onclick="showTopic('objintro',this)"><div class="nav-dot"></div>Object Technology</div>
+    <div class="nav-item" data-topic="mathobj" onclick="showTopic('mathobj',this)"><div class="nav-dot"></div>Math Object</div>
+    <div class="nav-item" data-topic="stringobj" onclick="showTopic('stringobj',this)"><div class="nav-dot"></div>String Object</div>
+    <div class="nav-item" data-topic="dateobj" onclick="showTopic('dateobj',this)"><div class="nav-dot"></div>Date Object</div>
+    <div class="nav-item" data-topic="boolnum" onclick="showTopic('boolnum',this)"><div class="nav-dot"></div>Boolean & Number Object</div>
+    <div class="nav-item" data-topic="docwin" onclick="showTopic('docwin',this)"><div class="nav-dot"></div>document & window Objects</div>
+    <div class="nav-item" data-topic="cookies" onclick="showTopic('cookies',this)"><div class="nav-dot"></div>Cookies</div>
+  </div>
+
+  <div class="progress-rail"><div class="progress-fill" id="progressFill" style="width:4%"></div></div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+<div class="main-inner" id="content-area"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
